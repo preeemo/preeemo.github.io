@@ -2,7 +2,8 @@
 Pulsanti "suggeriscimi": titolo a caso tra quelli votati più di 7/10 (o 3.5/5).
 Fonti: _data/imdb.csv (film, serie) e _data/rym.csv (album; canzoni = singoli e
 brani votati), entrambi generati da _tools/import_ratings.py.
-I pulsanti senza titoli disponibili restano nascosti (vedi script.js).
+I pulsanti senza titoli disponibili restano nascosti (vedi suggest.js,
+che cerca anche copertina, trama e ascolto).
 {%- endcomment -%}
 {%- capture items -%}
 {%- for r in site.data.imdb -%}
@@ -33,6 +34,7 @@ I pulsanti senza titoli disponibili restano nascosti (vedi script.js).
   <button type="button" data-kind="album">an album</button>
   <button type="button" data-kind="song">a song</button>
 </div>
-<p id="suggestion" aria-live="polite"></p>
+<div id="suggestion" aria-live="polite" hidden></div>
 <script type="application/json" id="suggestData">[{{ items | replace: "<", "\u003c" }}null]</script>
+<script src="{{ '/suggest.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </section>

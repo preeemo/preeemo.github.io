@@ -44,32 +44,3 @@ window.addEventListener('resize', () => requestAnimationFrame(draw));
 darkMode.addEventListener('change', draw);
 document.getElementById('bgInfo').hidden = false;
 draw();
-
-// Suggerimenti casuali (solo nelle pagine che includono suggest.html)
-const suggest = document.getElementById('suggest');
-if (suggest) {
-    // L'ultimo elemento è un null messo dal template per chiudere la lista
-    const items = JSON.parse(document.getElementById('suggestData').textContent).filter(Boolean);
-    const output = document.getElementById('suggestion');
-    let last = null;
-
-    suggest.querySelectorAll('button').forEach(button => {
-        const pool = items.filter(item => item.kind === button.dataset.kind);
-        button.hidden = pool.length === 0;
-        button.addEventListener('click', () => {
-            // Evita di riproporre subito lo stesso titolo, se ce ne sono altri
-            const others = pool.filter(item => item !== last);
-            const choices = others.length ? others : pool;
-            last = choices[random(choices.length)];
-
-            const title = document.createElement(last.url ? 'a' : 'strong');
-            title.textContent = last.title;
-            if (last.url) title.href = last.url;
-            const details = document.createElement('span');
-            details.className = 'quiet';
-            details.textContent = ` ${[last.by, last.rating].filter(Boolean).join(', ')}`;
-            output.replaceChildren(title, details);
-        });
-    });
-    suggest.hidden = items.length === 0;
-}
