@@ -1,0 +1,38 @@
+{%- comment -%}
+Pulsanti "suggeriscimi": titolo a caso tra quelli votati più di 7/10 (o 3.5/5).
+Fonti: _data/imdb.csv (film, serie) e _data/rym.csv (album; canzoni = singoli e
+brani votati), entrambi generati da _tools/import_ratings.py.
+I pulsanti senza titoli disponibili restano nascosti (vedi script.js).
+{%- endcomment -%}
+{%- capture items -%}
+{%- for r in site.data.imdb -%}
+  {%- assign rating = r['Your Rating'] | plus: 0 -%}
+  {%- if rating > 7 -%}
+    {%- assign type = r['Title Type'] | downcase | remove: " " | remove: "-" -%}
+    {%- assign kind = "" -%}
+    {%- if type == "movie" or type == "tvmovie" -%}{%- assign kind = "film" -%}
+    {%- elsif type == "tvseries" or type == "tvminiseries" -%}{%- assign kind = "series" -%}{%- endif -%}
+    {%- if kind != "" -%}
+      {"kind":{{ kind | jsonify }},"title":{{ r['Title'] | jsonify }},"by":{{ r['Year'] | jsonify }},"rating":"{{ rating }}/10","url":{{ r['URL'] | jsonify }}},
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- for r in site.data.rym -%}
+  {%- assign rating = r.rating | plus: 0 -%}
+  {%- if rating > 3.5 and r.kind != "video" -%}
+    {"kind":{% if r.kind == "album" %}"album"{% else %}"song"{% endif %},"title":{{ r.title | jsonify }},"by":{{ r.artist | jsonify }},"rating":"{{ r.rating }}/5","url":{{ r.url | jsonify }}},
+  {%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+<section id="suggest" hidden>
+<h2>Suggest me</h2>
+<p>A random pick from what I rated above 7/10 on IMDb or 3.5/5 on Rate Your Music.</p>
+<div class="buttons">
+  <button type="button" data-kind="film">a film</button>
+  <button type="button" data-kind="series">a series</button>
+  <button type="button" data-kind="album">an album</button>
+  <button type="button" data-kind="song">a song</button>
+</div>
+<p id="suggestion" aria-live="polite"></p>
+<script type="application/json" id="suggestData">[{{ items | replace: "<", "\u003c" }}null]</script>
+</section>

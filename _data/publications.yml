@@ -1,0 +1,49 @@
+# Dal più recente al più vecchio. "P. Morri" viene messo in grassetto da solo.
+# Campi: title, authors, venue, year; facoltativi: details, doi, arxiv, pdf, code
+- title: "5G Sensing for Human Pose Estimation with PRS-based CSI: An Experimental Demonstration"
+  authors: Z. Yin, P. Morri, M. Brambilla, M. Nicoli
+  venue: arXiv preprint
+  year: 2026
+  arxiv: "2610.37435"
+
+- title: "Robust Uplink Ranging in 5G Networks: An Integrated O-RAN Approach"
+  authors: V. Bernazzoli, P. Morri, E. Moro, M. Brambilla, I. Filippini, M. Nicoli
+  venue: IEEE 22nd International Conference on Mobile Ad-Hoc and Smart Systems (MASS)
+  details: Chicago, IL, USA, pp. 473-481
+  year: 2025
+  doi: 10.1109/MASS66014.2025.00072
+
+- title: "Development of a Connected Road Environment for Cooperative ADAS Testing"
+  authors: S. Arrigoni, S. Mentasti, P. Morri, A. Adas, R. Viterbo, M. Cerutti, M. Vignati, F. Cheli, M. Matteucci, M. Nicoli, E. Sabbioni
+  venue: 9th International Conference on Models and Technologies for Intelligent Transportation Systems (MT-ITS)
+  details: Luxembourg, pp. 1-6
+  year: 2025
+  doi: 10.1109/MT-ITS68460.2025.11223518
+
+- title: "LiDAR-Aided Cooperative Localization and Environmental Perception for CAVs"
+  authors: A. Adas, L. Barbieri, S. Awasthi, P. Morri, S. Mentasti, S. Arrigoni, E. Sabbioni, M. Nicoli
+  venue: 27th International Conference on Information Fusion (FUSION)
+  details: Venice, Italy, pp. 1-8
+  year: 2024
+  doi: 10.23919/FUSION59988.2024.10706323
+
+- title: "An Experimental Assessment of 5G Uplink Ranging"
+  authors: P. Morri, V. Bernazzoli, M. Brambilla, E. Moro, I. Filippini, M. Nicoli
+  venue: IEEE International Workshop on Metrology for Industry 4.0 & IoT (MetroInd4.0 & IoT)
+  details: Firenze, Italy, pp. 59-64
+  year: 2024
+  doi: 10.1109/MetroInd4.0IoT61288.2024.10584167
+
+- title: "Cooperative LiDAR-Aided Self-localization of CAVs in Real Urban Scenario"
+  authors: A. Adas, L. Barbieri, P. Morri, S. Mentasti, S. Awasthi, S. Arrigoni, E. Sabbioni, M. Nicoli
+  venue: 16th International Symposium on Advanced Vehicle Control, Lecture Notes in Mechanical Engineering
+  details: pp. 510-516
+  year: 2024
+  doi: 10.1007/978-3-031-70392-8_73
+
+- title: "On the Minimum Set of Navigation Sensors to Enable High-Resolution Automotive SAR Imaging"
+  authors: G. Ciaramitaro, P. Morri, D. Tagliaferri, M. Nicoli, U. Spagnolini, I. Russo, D. Badini
+  venue: IEEE Radar Conference (RadarConf23)
+  details: San Antonio, TX, USA, pp. 1-6
+  year: 2023
+  doi: 10.1109/RadarConf2351548.2023.10149727

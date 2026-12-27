@@ -1,0 +1,22 @@
+# Una voce senza url non viene mostrata.
+- name: GitHub
+  label: preeemo
+  url: https://github.com/preeemo
+- name: Google Scholar
+  label: Pietro Morri
+  url: https://scholar.google.com/citations?user=SM68YUIAAAAJ
+- name: ORCID
+  label: 0009-0009-8517-5881
+  url: https://orcid.org/0009-0009-8517-5881
+- name: LinkedIn
+  label: Pietro Morri
+  url: https://www.linkedin.com/in/pietro-morri-859450281/
+- name: IoT Lab
+  label: Politecnico di Milano
+  url: https://www.iotlab.polimi.it/people/
+- name: Rate Your Music
+  label: primoh
+  url: https://rateyourmusic.com/~primoh
+- name: IMDb
+  label: my ratings
+  url: # incolla qui il link: https://www.imdb.com/user/ur.../ratings

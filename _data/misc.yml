@@ -1,0 +1,7 @@
+# Roba varia, dal più recente. Il campo text accetta markdown; url è facoltativo.
+- title: The background of this site
+  text: >-
+    Each visit draws a pattern from one of five small integer formulas, starting
+    at a random offset. The one you are looking at is printed at the bottom of
+    the page, next to a button that draws another.
+  url: https://github.com/preeemo/preeemo.github.io/blob/main/script.js

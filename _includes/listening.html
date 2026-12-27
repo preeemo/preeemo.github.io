@@ -1,0 +1,14 @@
+{%- comment -%} Ultime uscite votate su RYM, da _data/rym.csv (vedi _tools/import_ratings.py) {%- endcomment -%}
+{%- assign rym = site.data.profiles | where: "name", "Rate Your Music" | first -%}
+{%- assign releases = site.data.rym | where_exp: "r", "r.kind != 'track'" -%}
+{%- if releases and releases.size > 0 -%}
+<ul class="rows">
+  {%- for r in releases limit: include.limit %}
+  <li>
+    <span>{{ r.artist | escape }}, <a href="{{ r.url | escape }}">{{ r.title | escape }}</a></span>
+    <span class="quiet">{{ r.rating }}/5</span>
+  </li>
+  {%- endfor %}
+</ul>
+{%- endif %}
+<p>I rate the records I listen to on <a href="{{ rym.url }}">Rate Your Music</a>.</p>

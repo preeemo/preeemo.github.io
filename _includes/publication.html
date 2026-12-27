@@ -1,0 +1,12 @@
+{%- assign p = include.pub -%}
+<li class="pub">
+  <h3>{{ p.title | escape }}</h3>
+  <p>{{ p.authors | escape | replace: "P. Morri", "<strong>P. Morri</strong>" }}</p>
+  <p class="quiet">{{ p.venue | escape }}{% if p.details %}, {{ p.details | escape }}{% endif %}, {{ p.year }}</p>
+  <p class="links">
+    {%- if p.doi %}<a href="https://doi.org/{{ p.doi }}">doi:{{ p.doi }}</a>{% endif %}
+    {%- if p.arxiv %} <a href="https://arxiv.org/abs/{{ p.arxiv }}">arXiv:{{ p.arxiv }}</a>{% endif %}
+    {%- if p.pdf %} <a href="{{ p.pdf | relative_url }}">PDF</a>{% endif %}
+    {%- if p.code %} <a href="{{ p.code }}">code</a>{% endif -%}
+  </p>
+</li>

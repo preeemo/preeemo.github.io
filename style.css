@@ -1,37 +1,130 @@
-/* Reset base per eliminare i margini di default */
-body, html {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100%;
-    overflow-x: hidden; /* Evita scrolling orizzontale */
-    font-family: 'Courier New', Courier, monospace; /* Stile "retro-tech" */
+:root {
+    --paper: #ffffff;
+    --ink: #1b1d22;
+    --quiet: #5b606b;
+    --rule: #d5d8de;
+    --link: #1d44b8;
+    --pattern: rgba(100, 100, 100, 0.2);
 }
 
+@media (prefers-color-scheme: dark) {
+    :root {
+        --paper: #15171b;
+        --ink: #e4e6ea;
+        --quiet: #a0a6b2;
+        --rule: #353a44;
+        --link: #9fb6ff;
+        --pattern: rgba(170, 180, 200, 0.16);
+    }
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--paper); }
+
+body {
+    margin: 0;
+    color: var(--ink);
+    font: 0.95rem/1.65 ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
+    overflow-wrap: break-word;
+}
 
 /* Il canvas rimane fisso e sotto tutto */
 #bgCanvas {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     z-index: -1;
-    display: block;
 }
 
-
-/* Applichiamo un leggero sfondo semitrasparente al contenitore del tema 
-   per rendere il testo leggibile sopra i pixel generati */
-.container-lg, .wrapper, body {
-    position: relative;
-    z-index: 1;
-    background-color: rgba(255, 255, 255, 0.85) !important;
-    padding: 20px;
-    border-radius: 8px;
+/* Colonna opaca: il testo resta leggibile sopra qualsiasi pattern */
+.page {
+    max-width: 50rem;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 2rem clamp(1.25rem, 5vw, 3.5rem);
+    background: var(--paper);
+    display: flex;
+    flex-direction: column;
 }
 
-header, section {
-    margin-bottom: 20px;
+main { flex: 1; }
+
+header, footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 1.5rem;
 }
 
+footer[hidden] { display: none; }
+
+header { margin-bottom: 3rem; }
+nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+.name { font-weight: 700; color: var(--ink); text-decoration: none; }
+
+footer {
+    margin-top: 4rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    color: var(--quiet);
+    font-size: 0.85rem;
+}
+
+a { color: var(--link); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a[aria-current] { color: var(--ink); text-decoration: none; font-weight: 700; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+
+h1, h2, h3 { line-height: 1.35; text-wrap: balance; }
+h1 { font-size: 1.7rem; margin: 0 0 1rem; }
+h2 { font-size: 1.15rem; margin: 2.75rem 0 1rem; }
+h3 { font-size: 1rem; margin: 0 0 0.35rem; }
+
+.pubs, .rows { list-style: none; margin: 0; padding: 0; }
+.pub { margin-bottom: 1.75rem; }
+.pub p { margin: 0; font-size: 0.875rem; }
+.quiet { color: var(--quiet); }
+.links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.links a { overflow-wrap: anywhere; }
+
+.profiles { margin: 0; }
+.profiles div { display: grid; grid-template-columns: 11rem 1fr; gap: 0 1rem; padding: 0.2rem 0; }
+.profiles dt { color: var(--quiet); }
+.profiles dd { margin: 0; min-width: 0; }
+
+.rows li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--rule);
+}
+
+button {
+    font: inherit;
+    color: var(--ink);
+    background: none;
+    border: 1px solid var(--quiet);
+    border-radius: 3px;
+    padding: 0.3rem 0.7rem;
+    cursor: pointer;
+}
+button:hover { border-color: var(--link); color: var(--link); }
+
+@media (max-width: 32rem) {
+    .profiles div { grid-template-columns: 1fr; padding: 0.4rem 0; }
+}
+
+/* Schermi stretti: la colonna occupa tutta la larghezza, quindi lo sfondo
+   si vede in una fascia sopra e una sotto */
+@media (max-width: 56rem) {
+    body { padding: 5rem 0; }
+    .page { min-height: calc(100vh - 10rem); }
+}
+
+.buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+button[hidden] { display: none; }
+#suggestion { min-height: 1.65em; }

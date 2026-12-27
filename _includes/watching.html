@@ -1,0 +1,20 @@
+{%- comment -%}
+Legge _data/imdb.csv, generato da _tools/import_ratings.py.
+Senza quel file la sezione non compare. I singoli episodi sono esclusi.
+{%- endcomment -%}
+{%- assign imdb = site.data.profiles | where: "name", "IMDb" | first -%}
+{%- if site.data.imdb and site.data.imdb.size > 0 -%}
+{%- assign rated = site.data.imdb | where_exp: "r", "r['Title Type'] != 'TV Episode'" | sort: "Date Rated" | reverse -%}
+<h2 id="watching">Watching</h2>
+<ul class="rows">
+  {%- for r in rated limit: include.limit %}
+  <li>
+    <span><a href="{{ r['URL'] | escape }}">{{ r['Title'] | escape }}</a> <span class="quiet">{{ r['Year'] }}, {{ r['Title Type'] | escape }}</span></span>
+    <span class="quiet">{{ r['Your Rating'] }}/10</span>
+  </li>
+  {%- endfor %}
+</ul>
+{%- if imdb.url %}
+<p>All my ratings are on <a href="{{ imdb.url }}">IMDb</a>.</p>
+{%- endif %}
+{%- endif -%}

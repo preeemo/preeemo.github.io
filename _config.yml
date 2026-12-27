@@ -1,3 +1,7 @@
-theme: jekyll-theme-minimal
-title: preeemo
-description: Hi there! I'm preeemo, a wireless engineer and open source enthusiast. This is my personal website.
+title: pm's website
+description: Hi there! I'm Pietro Morri, a wireless engineer and open source enthusiast. This is my personal website.
+url: https://preeemo.github.io
+lang: en
+
+# Nessun tema esterno: layout in _layouts/default.html, stile in style.css.
+# I contenuti che cambiano spesso stanno in _data/*.yml.

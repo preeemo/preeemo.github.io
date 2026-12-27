@@ -4,3 +4,6 @@ _site
 .jekyll-metadata
 vendor
 OLD_index.markdown
+
+# Export originali di IMDb e RYM (vedi _tools/import_ratings.py)
+_exports/

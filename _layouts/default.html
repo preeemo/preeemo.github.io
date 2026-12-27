@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  {% seo %}
+  <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <script src="{{ '/script.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+</head>
+<body>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="page">
+    <header>
+      <a class="name" href="{{ '/' | relative_url }}">Pietro Morri</a>
+      <nav aria-label="Main">
+        <a href="{{ '/publications/' | relative_url }}"{% if page.url == '/publications/' %} aria-current="page"{% endif %}>publications</a>
+        <a href="{{ '/misc/' | relative_url }}"{% if page.url == '/misc/' %} aria-current="page"{% endif %}>misc</a>
+        <a href="{{ '/#contacts' | relative_url }}">contacts</a>
+      </nav>
+    </header>
+    <main>
+{{ content }}
+    </main>
+    <footer id="bgInfo" hidden>
+      <span>background: <code id="bgFormula"></code></span>
+      <button id="bgNext" type="button">draw another</button>
+    </footer>
+  </div>
+</body>
+</html>
