@@ -34,6 +34,15 @@ def number(rating):
     return f"{float(rating):g}"
 
 
+def precise_rating(entry, stars):
+    """Il voto scritto come tag (es. 3.75) vale più delle stelle, se c'è."""
+    tags = re.findall(r'/stag/[^>]*>\s*(\d(?:\.\d+)?)\s*</a>', entry)
+    valid = [t for t in tags if 0.5 <= float(t) <= 5]
+    if len(valid) > 1:
+        print(f"rym: più voti nei tag {valid}, uso le stelle ({stars})")
+    return valid[0] if len(valid) == 1 else stars
+
+
 def read_imdb(path):
     with path.open(encoding="utf-8-sig", newline="") as f:
         return [{k: row[k] for k in IMDB_FIELDS} for row in csv.DictReader(f)]
@@ -54,7 +63,8 @@ def read_rym(path):
         if rating:
             releases.append((entry_id, {
                 "kind": RYM_KINDS.get(url[2], "album"), "artist": artist,
-                "title": text(album), "rating": number(rating[1]), "url": link}))
+                "title": text(album), "url": link,
+                "rating": number(precise_rating(entry, rating[1]))}))
         for name, stars in re.findall(
                 r'<span class="rendered_text">((?:(?!</tr>).)*?)</span></td>'
                 r'(?:(?!</tr>).)*?title="([\d.]+) stars"', entry, re.S):
