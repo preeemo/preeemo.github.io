@@ -98,6 +98,7 @@
         return new Promise(resolve => {
             const image = new Image();
             image.alt = '';
+            image.crossOrigin = 'anonymous'; // niente cookie da terzi (Wikimedia ne imposta uno)
             image.referrerPolicy = 'no-referrer';
             image.onload = () => resolve(image);
             image.onerror = () => resolve(null);

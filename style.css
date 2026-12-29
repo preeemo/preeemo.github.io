@@ -59,7 +59,8 @@ header, footer {
     gap: 0.5rem 1.5rem;
 }
 
-footer[hidden] { display: none; }
+#bgInfo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1rem; }
+#bgInfo[hidden] { display: none; }
 
 header { margin-bottom: 3rem; }
 nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
